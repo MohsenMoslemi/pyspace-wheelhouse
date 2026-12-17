@@ -21,6 +21,13 @@
     "sha256": "5bd28fdc8b185fa3a0c3ea81d1c03a70e09914e63b9259de9a76cc917debfa82"
   },
   {
+    "distribution": "cycler",
+    "filename": "cycler-0.12.1-py3-none-any.whl",
+    "platform_tag": "any",
+    "python_tag": "py3",
+    "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30"
+  },
+  {
     "distribution": "markupsafe",
     "filename": "markupsafe-3.0.4-cp313-cp313-android_30_arm64_v8a.whl",
     "platform_tag": "android_30_arm64_v8a",
