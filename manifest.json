@@ -25,21 +25,21 @@
     "filename": "contourpy-1.4.0-cp313-cp313-android_30_arm64_v8a.whl",
     "platform_tag": "android_30_arm64_v8a",
     "python_tag": "cp313",
-    "sha256": "4d140f2087fd7a3fac26f37af9c78a9901f46c277aee8950bf858a1d85420d1a"
+    "sha256": "e8decb0cc96628b6cb631f9ac761fd82dc2cab5f45f6d0882af03732b7c73ecc"
   },
   {
     "distribution": "contourpy",
     "filename": "contourpy-1.4.0-cp314-cp314-android_30_arm64_v8a.whl",
     "platform_tag": "android_30_arm64_v8a",
     "python_tag": "cp314",
-    "sha256": "58447c81861caad196efa8e5aff2294158c5de7cb809d69b7a98c6fd3983055c"
+    "sha256": "6f2508281429ea363f413a252d9de25ebae47328bc9a278110624155d1eea2bc"
   },
   {
     "distribution": "contourpy",
     "filename": "contourpy-1.4.0-cp315-cp315-android_30_arm64_v8a.whl",
     "platform_tag": "android_30_arm64_v8a",
     "python_tag": "cp315",
-    "sha256": "7442cad23384f8fff44e174f4b470c40097f4fc8fbabc962aadb07f95ebdcda0"
+    "sha256": "2e4dacfec990208320be00992162429f6f2259c74abfdd70cdc7cc5b154b6a8e"
   },
   {
     "distribution": "cycler",
@@ -60,21 +60,21 @@
     "filename": "kiwisolver-1.5.1-cp313-cp313-android_30_arm64_v8a.whl",
     "platform_tag": "android_30_arm64_v8a",
     "python_tag": "cp313",
-    "sha256": "bbcc95ea74458509f4ba3f0bb13a68272195ff0f25987376132a54eb14523d54"
+    "sha256": "3a566d5019ec11f95bd721beb757e0144a77798b9072e734385591bbdb0d25d1"
   },
   {
     "distribution": "kiwisolver",
     "filename": "kiwisolver-1.5.1-cp314-cp314-android_30_arm64_v8a.whl",
     "platform_tag": "android_30_arm64_v8a",
     "python_tag": "cp314",
-    "sha256": "b4c6b120ce91c8aeaf69cf17697a7c7e9c10fbcb977bd79846e89cb3058f4ee0"
+    "sha256": "37cd6ee4ab5bb128222174809e2cd7f2784eb5ff8ea8017ed2b69f361fc08bb1"
   },
   {
     "distribution": "kiwisolver",
     "filename": "kiwisolver-1.5.1-cp315-cp315-android_30_arm64_v8a.whl",
     "platform_tag": "android_30_arm64_v8a",
     "python_tag": "cp315",
-    "sha256": "5626f85f10ab6cb92d7aa883cf3d6b2b4050946d683b7207ecd212a10afdfe8e"
+    "sha256": "05a0d0e86c2bb4349b98c544da3ee2d1261d81200942192671a413000674a05d"
   },
   {
     "distribution": "markupsafe",
