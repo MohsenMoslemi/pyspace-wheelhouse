@@ -63,6 +63,27 @@
     "sha256": "4d23e1cfedb7a3b0147600bf79dee120fae49d7c0fd984c6e80a34cee0a0a186"
   },
   {
+    "distribution": "pillow",
+    "filename": "pillow-13.0.0-cp313-cp313-android_30_arm64_v8a.whl",
+    "platform_tag": "android_30_arm64_v8a",
+    "python_tag": "cp313",
+    "sha256": "6c4cf6397210a71c0f425e57b997e4b62aca8294b37aa1348e027a310d2c22c0"
+  },
+  {
+    "distribution": "pillow",
+    "filename": "pillow-13.0.0-cp314-cp314-android_30_arm64_v8a.whl",
+    "platform_tag": "android_30_arm64_v8a",
+    "python_tag": "cp314",
+    "sha256": "80364a3011fdd15535d997f8309004a17cdd015539dfd009ba9b3de8857e883a"
+  },
+  {
+    "distribution": "pillow",
+    "filename": "pillow-13.0.0-cp315-cp315-android_30_arm64_v8a.whl",
+    "platform_tag": "android_30_arm64_v8a",
+    "python_tag": "cp315",
+    "sha256": "618d8c20391edb27ce7681b4efce4df585f71363492714563221ac721c55efc7"
+  },
+  {
     "distribution": "pyyaml",
     "filename": "pyyaml-6.0.4-cp315-cp315-android_30_arm64_v8a.whl",
     "platform_tag": "android_30_arm64_v8a",
