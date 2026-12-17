@@ -28,6 +28,13 @@
     "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30"
   },
   {
+    "distribution": "fonttools",
+    "filename": "fonttools-4.69.1-py3-none-any.whl",
+    "platform_tag": "any",
+    "python_tag": "py3",
+    "sha256": "20e9dfac71694d9eeae48bb53c877bdf43b914794d69a769940728a1929cc835"
+  },
+  {
     "distribution": "markupsafe",
     "filename": "markupsafe-3.0.4-cp313-cp313-android_30_arm64_v8a.whl",
     "platform_tag": "android_30_arm64_v8a",
@@ -70,6 +77,13 @@
     "sha256": "4d23e1cfedb7a3b0147600bf79dee120fae49d7c0fd984c6e80a34cee0a0a186"
   },
   {
+    "distribution": "packaging",
+    "filename": "packaging-26.4-py3-none-any.whl",
+    "platform_tag": "any",
+    "python_tag": "py3",
+    "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+  },
+  {
     "distribution": "pillow",
     "filename": "pillow-13.0.0-cp313-cp313-android_30_arm64_v8a.whl",
     "platform_tag": "android_30_arm64_v8a",
@@ -89,6 +103,20 @@
     "platform_tag": "android_30_arm64_v8a",
     "python_tag": "cp315",
     "sha256": "618d8c20391edb27ce7681b4efce4df585f71363492714563221ac721c55efc7"
+  },
+  {
+    "distribution": "pyparsing",
+    "filename": "pyparsing-3.3.4-py3-none-any.whl",
+    "platform_tag": "any",
+    "python_tag": "py3",
+    "sha256": "908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac"
+  },
+  {
+    "distribution": "python_dateutil",
+    "filename": "python_dateutil-4.0.0-py3-none-any.whl",
+    "platform_tag": "any",
+    "python_tag": "py3",
+    "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c"
   },
   {
     "distribution": "pyyaml",
