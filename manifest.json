@@ -102,21 +102,21 @@
     "filename": "matplotlib-3.11.2-cp313-cp313-android_30_arm64_v8a.whl",
     "platform_tag": "android_30_arm64_v8a",
     "python_tag": "cp313",
-    "sha256": "35bea8ab0e70b9203b49c11fc40f0e764ad73428eefd88cad073ed2a656e3e7f"
+    "sha256": "9c901c5a81ecc7076c859f10f3e07b251826ad4c901ec6659377c225ee0b672f"
   },
   {
     "distribution": "matplotlib",
     "filename": "matplotlib-3.11.2-cp314-cp314-android_30_arm64_v8a.whl",
     "platform_tag": "android_30_arm64_v8a",
     "python_tag": "cp314",
-    "sha256": "9ae821266a05d01a448337935c74f956fbfed12bf18896e9eeba33bc67261323"
+    "sha256": "1ab82f3350fad6e97c3289dc96072d0b3b0725ecb1a4e1a4a9e29e42c51e2298"
   },
   {
     "distribution": "matplotlib",
     "filename": "matplotlib-3.11.2-cp315-cp315-android_30_arm64_v8a.whl",
     "platform_tag": "android_30_arm64_v8a",
     "python_tag": "cp315",
-    "sha256": "7e7a0d861f086c3c1c1e8a13ebdd3ed4709dc3ba63ae0e362b9fad1ebdedacd6"
+    "sha256": "d8595a21f424a19052587f556e24ced0abd891bb08e726c159a39d263c9076ff"
   },
   {
     "distribution": "numpy",
