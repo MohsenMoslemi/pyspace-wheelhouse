@@ -236,5 +236,23 @@
     "platform_tag": "android_30_arm64_v8a",
     "python_tag": "cp315",
     "sha256": "369837d48d2460039b8fa228aa1b5a1e76763860a096bf5e298a9cb27725a2ee"
+  },
+  {
+    "distribution": "kivy",
+    "filename": "Kivy-2.3.2-cp313-cp313-android_30_arm64_v8a.whl",
+    "platform_tag": "android_30_arm64_v8a",
+    "python_tag": "cp313",
+    "sha256": "cda904fd93eedd959c439c7756e0a258def124f4b573ba4b7e66bbd53e6e81c6",
+    "status": "experimental",
+    "reason": "SDL2 Android Activity/Java glue integration is not yet complete in PySpace."
+  },
+  {
+    "distribution": "kivy",
+    "filename": "Kivy-2.3.2-cp314-cp314-android_30_arm64_v8a.whl",
+    "platform_tag": "android_30_arm64_v8a",
+    "python_tag": "cp314",
+    "sha256": "36609efc43f481489ff2707bae8e64aa39327c0504bc9fc704092ccc4c4cba5e",
+    "status": "experimental",
+    "reason": "SDL2 Android Activity/Java glue integration is not yet complete in PySpace."
   }
 ]
