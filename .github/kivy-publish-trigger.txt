@@ -1,0 +1,1 @@
+Trigger publication of verified experimental Kivy 2.3.2 Android ARM64 wheels from build artifacts 17242375070 and 17240063980.
