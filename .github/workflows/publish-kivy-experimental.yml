@@ -1,11 +1,6 @@
 name: Publish experimental Kivy Android wheels
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/publish-kivy-experimental.yml
-      - .github/kivy-publish-trigger.txt
   workflow_dispatch:
 
 permissions:
@@ -22,14 +17,14 @@ jobs:
 
       - name: Download and verify Kivy build artifacts
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.PYSPACE_BUILDS_READ_TOKEN }}
         run: |
           set -euo pipefail
           mkdir -p /tmp/kivy-artifacts /tmp/kivy-wheels
-          curl -fsSL -H "Accept: application/vnd.github+json" \
+          curl -fsSL -H "Accept: application/vnd.github+json" -H "Authorization: Bearer $GH_TOKEN" \
             https://api.github.com/repos/MohsenMoslemi/pyspace-public-builds/actions/artifacts/17242375070/zip \
             -o /tmp/kivy-artifacts/cp313.zip
-          curl -fsSL -H "Accept: application/vnd.github+json" \
+          curl -fsSL -H "Accept: application/vnd.github+json" -H "Authorization: Bearer $GH_TOKEN" \
             https://api.github.com/repos/MohsenMoslemi/pyspace-public-builds/actions/artifacts/17240063980/zip \
             -o /tmp/kivy-artifacts/cp314.zip
 
