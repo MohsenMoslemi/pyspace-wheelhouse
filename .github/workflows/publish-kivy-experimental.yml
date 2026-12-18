@@ -1,0 +1,116 @@
+name: Publish experimental Kivy Android wheels
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-kivy-experimental.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout wheelhouse repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download and verify Kivy build artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/kivy-artifacts /tmp/kivy-wheels
+          curl -fsSL -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/MohsenMoslemi/pyspace-public-builds/actions/artifacts/17242375070/zip \
+            -o /tmp/kivy-artifacts/cp313.zip
+          curl -fsSL -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/MohsenMoslemi/pyspace-public-builds/actions/artifacts/17240063980/zip \
+            -o /tmp/kivy-artifacts/cp314.zip
+
+          echo "f8305abb73e0e844c06216bf8e65cd64e1e81538b5fec21f66b06f06f7ffc43f  /tmp/kivy-artifacts/cp313.zip" | sha256sum -c -
+          echo "c606e60df9f8dcefc724db083424a0dc34d6a7cbbbaf3c28e39aad15c04aa19c  /tmp/kivy-artifacts/cp314.zip" | sha256sum -c -
+
+          python3 - <<'PY'
+          import hashlib, pathlib, zipfile
+          artifacts = [
+              (pathlib.Path("/tmp/kivy-artifacts/cp313.zip"), "cp313"),
+              (pathlib.Path("/tmp/kivy-artifacts/cp314.zip"), "cp314"),
+          ]
+          out = pathlib.Path("/tmp/kivy-wheels")
+          for archive, tag in artifacts:
+              with zipfile.ZipFile(archive) as z:
+                  wheels = [n for n in z.namelist() if n.endswith(".whl")]
+                  sums = [n for n in z.namelist() if n.endswith("SHA256SUMS")]
+                  assert len(wheels) == 1, (tag, wheels)
+                  assert len(sums) == 1, (tag, sums)
+                  data = z.read(wheels[0])
+                  expected = z.read(sums[0]).decode().split()[0]
+                  actual = hashlib.sha256(data).hexdigest()
+                  assert actual == expected, (tag, expected, actual)
+                  name = pathlib.Path(wheels[0]).name
+                  assert f"-{tag}-" in name and name.startswith("Kivy-2.3.2-"), name
+                  (out / name).write_bytes(data)
+                  print(f"Verified {name}: {len(data)} bytes sha256={actual}")
+          PY
+
+      - name: Publish to isolated experimental area on gh-pages
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin gh-pages
+          git checkout -B gh-pages origin/gh-pages
+
+          mkdir -p wheels simple/kivy/experimental
+          cp /tmp/kivy-wheels/*.whl wheels/
+          python3 - <<'PY'
+          import hashlib, html, json, pathlib, re
+          root = pathlib.Path(".")
+          manifest_path = root / "manifest.json"
+          manifest = json.loads(manifest_path.read_text())
+          known = {item["filename"] for item in manifest}
+          entries = []
+          for wheel in sorted((root / "wheels").glob("Kivy-2.3.2-*.whl")):
+              data = wheel.read_bytes()
+              digest = hashlib.sha256(data).hexdigest()
+              match = re.search(r"-(cp313|cp314)-", wheel.name)
+              assert match, wheel.name
+              tag = match.group(1)
+              item = {
+                  "distribution": "kivy",
+                  "filename": wheel.name,
+                  "platform_tag": "android_30_arm64_v8a",
+                  "python_tag": tag,
+                  "sha256": digest,
+                  "status": "experimental",
+                  "reason": "SDL2 Android Activity/Java glue integration is not yet complete in PySpace."
+              }
+              if wheel.name not in known:
+                  manifest.append(item)
+                  known.add(wheel.name)
+              entries.append((wheel.name, digest))
+              (root / "wheels" / (wheel.name + ".sha256")).write_text(
+                  f"{digest}  {wheel.name}\\n"
+              )
+          manifest_path.write_text(json.dumps(manifest, indent=2) + "\\n")
+          lines = [
+              "<!doctype html>",
+              "<html><body><h1>Kivy 2.3.2 — experimental Android ARM64 wheels</h1>",
+              "<p>Experimental only: SDL2 Android Activity integration is not complete.</p>"
+          ]
+          for name, digest in entries:
+              lines.append(
+                  f'<a href="../../wheels/{html.escape(name)}#sha256={digest}">{html.escape(name)}</a><br>'
+              )
+          lines.append("</body></html>")
+          (root / "simple/kivy/experimental/index.html").write_text("\\n".join(lines) + "\\n")
+          PY
+
+          git add wheels/Kivy-2.3.2-*.whl wheels/Kivy-2.3.2-*.whl.sha256 manifest.json simple/kivy/experimental/index.html
+          git commit -m "Publish experimental Kivy 2.3.2 Android ARM64 wheels"
+          git push origin gh-pages
