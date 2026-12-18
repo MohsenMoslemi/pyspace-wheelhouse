@@ -1,6 +1,9 @@
 name: Publish experimental Kivy Android wheels
 
 on:
+  push:
+    paths:
+      - ".github/kivy-publish-trigger-2.txt"
   workflow_dispatch:
 
 permissions:
@@ -91,9 +94,9 @@ jobs:
                   known.add(wheel.name)
               entries.append((wheel.name, digest))
               (root / "wheels" / (wheel.name + ".sha256")).write_text(
-                  f"{digest}  {wheel.name}\\n"
+                  f"{digest}  {wheel.name}\n"
               )
-          manifest_path.write_text(json.dumps(manifest, indent=2) + "\\n")
+          manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
           lines = [
               "<!doctype html>",
               "<html><body><h1>Kivy 2.3.2 — experimental Android ARM64 wheels</h1>",
@@ -104,7 +107,7 @@ jobs:
                   f'<a href="../../wheels/{html.escape(name)}#sha256={digest}">{html.escape(name)}</a><br>'
               )
           lines.append("</body></html>")
-          (root / "simple/kivy/experimental/index.html").write_text("\\n".join(lines) + "\\n")
+          (root / "simple/kivy/experimental/index.html").write_text("\n".join(lines) + "\n")
           PY
 
           git add wheels/Kivy-2.3.2-*.whl wheels/Kivy-2.3.2-*.whl.sha256 manifest.json simple/kivy/experimental/index.html
