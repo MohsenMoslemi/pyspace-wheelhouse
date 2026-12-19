@@ -61,8 +61,8 @@ jobs:
               "kivy-2.3.2-cp313-cp313-android_30_arm64_v8a.whl",
               "kivy-2.3.2-cp314-cp314-android_30_arm64_v8a.whl",
           }
-          if {p.name.lower() for p in kivy} < expected:
-              raise SystemExit("Both CPython 3.13 and 3.14 Kivy wheels must be present")
+          if {p.name.lower() for p in kivy} != expected:
+              raise SystemExit("Expected exactly the CPython 3.13 and 3.14 Kivy 2.3.2 wheels")
           def digest(path):
               h = hashlib.sha256()
               with path.open("rb") as f:
@@ -78,7 +78,7 @@ jobs:
           for p in wheels:
               lines.append(f'<a href="{p.name}#sha256={digest(p)}">{p.name}</a><br>')
           lines.append("</body></html>")
-          Path("wheels/index.html").write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+          Path("wheels/index.html").write_text("\n".join(lines) + "\n", encoding="utf-8")
           simple = [
               "<!doctype html>",
               "<html><body><h1>kivy</h1>",
@@ -86,7 +86,7 @@ jobs:
           for p in sorted(kivy):
               simple.append(f'<a href="../../wheels/{p.name}#sha256={digest(p)}">{p.name}</a><br>')
           simple.append("</body></html>")
-          Path("simple/kivy/index.html").write_text("\\n".join(simple) + "\\n", encoding="utf-8")
+          Path("simple/kivy/index.html").write_text("\n".join(simple) + "\n", encoding="utf-8")
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
