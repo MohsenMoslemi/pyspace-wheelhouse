@@ -1,0 +1,96 @@
+name: Publish Kivy Android wheels to Pages
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/publish-kivy-wheels.yml"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download verified Kivy wheel artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/kivy-artifacts
+          curl --fail --location --retry 3 \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/MohsenMoslemi/pyspace-public-builds/actions/artifacts/17300333841/zip" \
+            -o /tmp/kivy-artifacts/cp313.zip
+          curl --fail --location --retry 3 \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/MohsenMoslemi/pyspace-public-builds/actions/artifacts/17300861178/zip" \
+            -o /tmp/kivy-artifacts/cp314.zip
+          mkdir -p /tmp/kivy-artifacts/cp313 /tmp/kivy-artifacts/cp314
+          unzip -q /tmp/kivy-artifacts/cp313.zip -d /tmp/kivy-artifacts/cp313
+          unzip -q /tmp/kivy-artifacts/cp314.zip -d /tmp/kivy-artifacts/cp314
+          mapfile -t cp313_wheels < <(find /tmp/kivy-artifacts/cp313 -type f -name 'Kivy-2.3.2-cp313-cp313-android_30_arm64_v8a.whl')
+          mapfile -t cp314_wheels < <(find /tmp/kivy-artifacts/cp314 -type f -name 'Kivy-2.3.2-cp314-cp314-android_30_arm64_v8a.whl')
+          test "${#cp313_wheels[@]}" -eq 1
+          test "${#cp314_wheels[@]}" -eq 1
+          sha256sum "${cp313_wheels[0]}" "${cp314_wheels[0]}"
+          mkdir -p /tmp/kivy-wheels
+          cp "${cp313_wheels[0]}" /tmp/kivy-wheels/
+          cp "${cp314_wheels[0]}" /tmp/kivy-wheels/
+
+      - name: Publish wheels and update PEP 503 indexes on gh-pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin gh-pages
+          git checkout gh-pages
+          mkdir -p wheels simple/kivy
+          cp /tmp/kivy-wheels/*.whl wheels/
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          wheels = sorted(Path("wheels").glob("*.whl"))
+          kivy = [p for p in wheels if p.name.lower().startswith("kivy-2.3.2-")]
+          expected = {
+              "kivy-2.3.2-cp313-cp313-android_30_arm64_v8a.whl",
+              "kivy-2.3.2-cp314-cp314-android_30_arm64_v8a.whl",
+          }
+          if {p.name.lower() for p in kivy} < expected:
+              raise SystemExit("Both CPython 3.13 and 3.14 Kivy wheels must be present")
+          def digest(path):
+              h = hashlib.sha256()
+              with path.open("rb") as f:
+                  for chunk in iter(lambda: f.read(1024 * 1024), b""):
+                      h.update(chunk)
+              return h.hexdigest()
+          lines = [
+              "<!doctype html>",
+              '<html><head><meta charset="utf-8"><title>PySpace Android ARM64 wheels</title></head><body>',
+              "<h1>PySpace Android ARM64 wheelhouse</h1>",
+              "<p>CPython 3.x / Android API 30 / arm64-v8a</p>",
+          ]
+          for p in wheels:
+              lines.append(f'<a href="{p.name}#sha256={digest(p)}">{p.name}</a><br>')
+          lines.append("</body></html>")
+          Path("wheels/index.html").write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+          simple = [
+              "<!doctype html>",
+              "<html><body><h1>kivy</h1>",
+          ]
+          for p in sorted(kivy):
+              simple.append(f'<a href="../../wheels/{p.name}#sha256={digest(p)}">{p.name}</a><br>')
+          simple.append("</body></html>")
+          Path("simple/kivy/index.html").write_text("\\n".join(simple) + "\\n", encoding="utf-8")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wheels simple/kivy
+          git diff --cached --quiet && { echo "No wheelhouse changes to publish"; exit 0; }
+          git commit -m "Publish Kivy 2.3.2 Android API 30 wheels"
+          git push origin gh-pages
