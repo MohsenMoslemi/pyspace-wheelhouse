@@ -21,14 +21,19 @@ jobs:
 
       - name: Download verified Kivy wheel artifacts
         shell: bash
+        env:
+          PYSPACE_BUILDS_TOKEN: ${{ secrets.PYSPACE_BUILDS_TOKEN }}
         run: |
           set -euo pipefail
+          : "${PYSPACE_BUILDS_TOKEN:?Missing PYSPACE_BUILDS_TOKEN repository secret}"
           mkdir -p /tmp/kivy-artifacts
           curl --fail --location --retry 3 \
+            -H "Authorization: Bearer ${PYSPACE_BUILDS_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/MohsenMoslemi/pyspace-public-builds/actions/artifacts/17300333841/zip" \
             -o /tmp/kivy-artifacts/cp313.zip
           curl --fail --location --retry 3 \
+            -H "Authorization: Bearer ${PYSPACE_BUILDS_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/MohsenMoslemi/pyspace-public-builds/actions/artifacts/17300861178/zip" \
             -o /tmp/kivy-artifacts/cp314.zip
