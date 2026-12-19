@@ -1,0 +1,1 @@
+This commit triggers the GitHub Actions workflow that publishes the verified Kivy 2.3.2 Android API 30 ARM64 wheels to the gh-pages wheelhouse.
