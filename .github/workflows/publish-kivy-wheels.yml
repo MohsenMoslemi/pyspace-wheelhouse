@@ -3,8 +3,8 @@ name: Publish Kivy Android wheels to Pages
 on:
   workflow_dispatch:
   push:
-    paths:
-      - ".github/workflows/publish-kivy-wheels.yml"
+    branches:
+      - main
 
 permissions:
   contents: write
